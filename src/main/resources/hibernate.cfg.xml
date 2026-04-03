@@ -1,0 +1,40 @@
+<hibernate-configuration>
+    <session-factory>
+
+        <property name="hibernate.connection.driver_class">
+            com.mysql.cj.jdbc.Driver
+        </property>
+        <property name="hibernate.connection.url">
+            jdbc:mysql://localhost:3306/hibernate_inheritance_annotation
+        </property>
+        <property name="hibernate.connection.username">root</property>
+        <property name="hibernate.connection.password">ashwin1234</property>
+        <property name="hibernate.dialect">
+            org.hibernate.dialect.MySQL8Dialect
+        </property>
+        <property name="hibernate.hbm2ddl.auto">create-drop</property>
+        <property name="hibernate.show_sql">true</property>
+        <property name="hibernate.format_sql">true</property>
+
+        <!-- Single Table, 1 table for all classes -->
+        <!--<mapping class="org.example.entity.singleTable.VehicleST"/>
+        <mapping class="org.example.entity.singleTable.CarST"/>
+        <mapping class="org.example.entity.singleTable.BikeST"/>-->
+
+         <!--Joined, 1 parent + 1 per subclass-->
+        <!--<mapping class="org.example.entity.joined.VehicleJ"/>
+        <mapping class="org.example.entity.joined.CarJ"/>
+        <mapping class="org.example.entity.joined.BikeJ"/>-->
+
+        <!-- Table Per Class, 1 table per class -->
+        <mapping class="org.example.entity.tablePerClass.VehicleTPC"/>
+        <mapping class="org.example.entity.tablePerClass.CarTPC"/>
+        <mapping class="org.example.entity.tablePerClass.BikeTPC"/>
+
+        <!-- Mapped Superclass, only subclass tables -->
+        <!--<mapping class="org.example.entity.mappedSuperclass.CarMS"/>
+        <mapping class="org.example.entity.mappedSuperclass.BikeMS"/>-->
+
+
+    </session-factory>
+</hibernate-configuration>
